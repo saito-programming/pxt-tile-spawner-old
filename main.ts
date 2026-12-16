@@ -20,17 +20,12 @@ namespace enemySpawner {
     }
 
     /**
-     * 対象スプライトのタイルマップ位置から左右5列の範囲で、指定した出現タイルを検出します（見つからない場合は (-1, -1)）
+     * プレイヤー位置から左右5列の範囲で、指定した出現タイルを検出します（見つからない場合は (-1, -1)）
      */
-    //% block="敵出現タイルを検出 対象スプライト $targetSprite 出現タイル $spawnTileImg 走査行数 $scanRange"
-    //% targetSprite.shadow=sprites variable="mySprite"
+    //% block="敵出現タイルを検出 基準タイル $playerTilePos 出現タイル $spawnTileImg 走査行数 $scanRange"
     //% spawnTileImg.shadow=tileset_tile_picker
     //% scanRange.defl=10
-    export function findSpawnTile(targetSprite: Sprite, spawnTileImg: Image, scanRange: number): tiles.Location {
-        if (!targetSprite) {
-            return tiles.getTileLocation(-1, -1);
-        }
-        const playerTilePos = targetSprite.tilemapLocation();
+    export function findSpawnTile(playerTilePos: tiles.Location, spawnTileImg: Image, scanRange: number): tiles.Location {
         if (scanRange > 0) {
             for (let row = 0; row < scanRange; row++) {
                 const rightTile = tiles.getTileLocation(playerTilePos.column + 5, row);
