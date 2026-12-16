@@ -46,7 +46,11 @@ namespace enemySpawner {
      * 指定タイル上の出現タイルを透明にし、敵スプライトを生成して配置します
      */
     //% block="敵をスポーン 画像 $enemySpriteImg タイル位置 $enemyTilePos"
+    //% enemySpriteImg.shadow=screen_image_picker
     export function spawnEnemy(enemySpriteImg: Image, enemyTilePos: tiles.Location): Sprite {
+        if (!enemyTilePos) {
+            return null;
+        }
         tiles.setTileAt(enemyTilePos, assets.tile`transparency16`);
         const enemySprite = sprites.create(enemySpriteImg, SpriteKind.Enemy);
         tiles.placeOnTile(enemySprite, enemyTilePos);
