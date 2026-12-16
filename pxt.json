@@ -1,5 +1,5 @@
 {
-    "name": "spawner_test",
+    "name": "pxt-tile-spawner",
     "description": "",
     "dependencies": {
         "device": "*"
