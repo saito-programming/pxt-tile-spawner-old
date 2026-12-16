@@ -3,6 +3,8 @@ namespace enemySpawner {
 
     /**
      * プレイヤー位置から左右5列より離れた敵スプライトをデスポーンし、スポーンタイルを復元します
+     * @param playerTilePos 基準となるプレイヤーのタイル座標（tiles.Location）
+     * @param spawnTileImg 復元するスポーンタイルの画像
      */
     //% block="画面外の敵をデスポーン 基準タイル $playerTilePos 出現タイル $spawnTileImg"
     //% spawnTileImg.shadow=tileset_tile_picker
