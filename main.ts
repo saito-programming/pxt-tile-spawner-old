@@ -1,4 +1,4 @@
-//% color="#2E222F" icon="\uf1b2" block="敵スポーン管理"
+//% color="#5C406C" icon="\uf1b2" block="敵スポーン管理"
 namespace enemySpawner {
 
     /**
