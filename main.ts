@@ -6,7 +6,7 @@ namespace enemySpawner {
      * @param playerSprite 基準となるプレイヤースプライト
      * @param spawnTileImg 復元するスポーンタイルの画像
      */
-    //% block="画面外の敵をデスポーン 基準キャラ $playerSprite 出現タイル $spawnTileImg"
+    //% block="キャラ $playerSprite から左右5列はなれた敵を消して タイル $spawnTileImg に戻す"
     //% playerSprite.shadow=variables_get
     //% spawnTileImg.shadow=tileset_tile_picker
     export function despawnOffscreenEnemies(playerSprite: Sprite, spawnTileImg: Image): void {
@@ -33,7 +33,7 @@ namespace enemySpawner {
      * @param spawnTileImg 検出する出現タイルの画像
      * @param scanRange 走査する行数
      */
-    //% block="敵出現タイルを検出 基準キャラ $playerSprite 出現タイル $spawnTileImg 走査行数 $scanRange"
+    //% block="$playerSprite の左右5列で出現タイル $spawnTileImg を検出 上から $scanRange 行"
     //% playerSprite.shadow=variables_get
     //% spawnTileImg.shadow=tileset_tile_picker
     //% scanRange.defl=7
@@ -63,7 +63,7 @@ namespace enemySpawner {
     /**
      * 指定タイル上の出現タイルを透明にし、敵スプライトを生成して配置します
      */
-    //% block="敵をスポーン 画像 $enemySpriteImg タイル位置 $enemyTilePos"
+    //% block="敵スプライト $enemySpriteImg を $enemyTilePos タイル座標にスポーン"
     //% enemySpriteImg.shadow=screen_image_picker
     export function spawnEnemy(enemySpriteImg: Image, enemyTilePos: tiles.Location): Sprite {
         if (!enemyTilePos) {
