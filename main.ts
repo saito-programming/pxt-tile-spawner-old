@@ -60,7 +60,6 @@ namespace enemySpawner {
     /**
      * 指定した敵スプライトを削除し、元のタイルに出現タイルを戻します
      */
-    //% block="敵をデスポーン 対象 $targetSprite 出現タイル $spawnTileImg"
     export function despawnEnemy(targetSprite: Sprite, spawnTileImg: Image): void {
         const loc = targetSprite.tilemapLocation();
         tiles.setTileAt(loc, spawnTileImg);
