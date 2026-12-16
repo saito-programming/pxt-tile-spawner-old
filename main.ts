@@ -23,7 +23,7 @@ namespace enemySpawner {
      * プレイヤー位置から左右5列の範囲で、指定した出現タイルを検出します（見つからない場合は (-1, -1)）
      */
     //% block="敵出現タイルを検出 基準タイル $playerTilePos 出現タイル $spawnTileImg 走査行数 $scanRange"
-    //% spawnTileImg.shadow=screen_image_picker
+    //% spawnTileImg.shadow=tileset_tile_picker
     //% scanRange.defl=10
     export function findSpawnTile(playerTilePos: tiles.Location, spawnTileImg: Image, scanRange: number): tiles.Location {
         if (scanRange > 0) {
