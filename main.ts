@@ -34,6 +34,7 @@ namespace enemySpawner {
      * @param scanRange 走査する行数
      */
     //% block="敵出現タイルを検出 基準キャラ $playerSprite 出現タイル $spawnTileImg 走査行数 $scanRange"
+    //% playerSprite.shadow=variables_get
     //% spawnTileImg.shadow=tileset_tile_picker
     //% scanRange.defl=7
     export function findSpawnTile(playerSprite: Sprite, spawnTileImg: Image, scanRange: number): tiles.Location {
