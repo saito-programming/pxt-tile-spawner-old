@@ -3,16 +3,21 @@ namespace enemySpawner {
 
     /**
      * プレイヤー位置から左右5列より離れた敵スプライトをデスポーンし、スポーンタイルを復元します
-     * @param playerTilePos 基準となるプレイヤーのタイル座標（tiles.Location）
+     * @param playerSprite 基準となるプレイヤースプライト
      * @param spawnTileImg 復元するスポーンタイルの画像
      */
-    //% block="画面外の敵をデスポーン 基準タイル $playerTilePos 出現タイル $spawnTileImg"
+    //% block="画面外の敵をデスポーン 基準キャラ $playerSprite 出現タイル $spawnTileImg"
+    //% playerSprite.shadow=variables_get
     //% spawnTileImg.shadow=tileset_tile_picker
-    export function despawnOffscreenEnemies(playerTilePos: tiles.Location, spawnTileImg: Image): void {
+    export function despawnOffscreenEnemies(playerSprite: Sprite, spawnTileImg: Image): void {
+        if (!playerSprite) return;
+
         const enemies = sprites.allOfKind(SpriteKind.Enemy);
         if (enemies.length <= 0) return;
 
+        const playerTilePos = playerSprite.tilemapLocation();
         const col = playerTilePos.column;
+
         for (const enemySprite of enemies) {
             const enemyTile = enemySprite.tilemapLocation();
             const enemyCol = enemyTile.column;
