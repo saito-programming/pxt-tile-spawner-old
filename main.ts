@@ -5,6 +5,7 @@ namespace enemySpawner {
      * プレイヤー位置から左右5列より離れた敵スプライトをデスポーンし、スポーンタイルを復元します
      */
     //% block="画面外の敵をデスポーン 基準タイル $playerTilePos 出現タイル $spawnTileImg"
+    //% spawnTileImg.shadow=tileset_tile_picker
     export function despawnOffscreenEnemies(playerTilePos: tiles.Location, spawnTileImg: Image): void {
         const enemies = sprites.allOfKind(SpriteKind.Enemy);
         if (enemies.length <= 0) return;
@@ -24,7 +25,7 @@ namespace enemySpawner {
      */
     //% block="敵出現タイルを検出 基準タイル $playerTilePos 出現タイル $spawnTileImg 走査行数 $scanRange"
     //% spawnTileImg.shadow=tileset_tile_picker
-    //% scanRange.defl=10
+    //% scanRange.defl=7
     export function findSpawnTile(playerTilePos: tiles.Location, spawnTileImg: Image, scanRange: number): tiles.Location {
         if (scanRange > 0) {
             for (let row = 0; row < scanRange; row++) {
